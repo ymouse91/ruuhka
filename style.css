@@ -31,7 +31,7 @@ main{padding-top:max(14px,env(safe-area-inset-top));padding-right:max(14px,env(s
 .car{inset:2%;background:var(--car-image) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;padding:0;text-shadow:none;filter:drop-shadow(0 1px 1px #0008)}
 .car:before{content:none}.car-number{position:absolute;top:20%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;min-width:1.2em;height:1.2em;padding:0 2px;border-radius:3px;background:#10212be6;border:1px solid #ffffffa0;color:#fff;font-size:clamp(10px,30cqw,18px);line-height:1;font-weight:800;text-shadow:0 1px 1px #000}
 .car.selected{outline:0;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
-.car.bottom,.post-office~.car.bottom{inset:25% 25% 0 0}.car.stacked,.post-office~.car.stacked{inset:0 0 25% 25%}.post-office~.car:not(.bottom):not(.stacked){inset:2%}.car.stacked .car-number,.car.bottom .car-number{font-size:clamp(9px,25cqw,15px)}
+.car.bottom,.post-office~.car.bottom{inset:25% 25% 0 0}.car.stacked,.post-office~.car.stacked{inset:0 0 25% 25%}.post-office~.car:not(.bottom):not(.stacked):not(.paired){inset:2%}.car.stacked .car-number,.car.bottom .car-number{font-size:clamp(9px,25cqw,15px)}
 .car .parcel{right:9%;bottom:3%;width:12px;height:12px;font-size:10px;line-height:10px;z-index:2}
 #drag-ghost.car-ghost{background:var(--car-image) center/contain no-repeat!important;border:0;border-radius:0;box-shadow:none;width:58px;height:58px;filter:drop-shadow(0 4px 4px #0008)}#drag-ghost.car-ghost .car-number{font-size:16px}
 
@@ -65,3 +65,6 @@ main{padding-top:max(14px,env(safe-area-inset-top));padding-right:max(14px,env(s
 /* Vain autokuva kääntyy: numerot ja pakettimerkit pysyvät luettavina. */
 .car{background:none}.car:before,#drag-ghost.car-ghost:before{content:'';position:absolute;inset:0;top:0;left:0;width:100%;height:100%;border-radius:0;background:var(--car-image) center/contain no-repeat;transform:rotate(var(--car-angle,0deg));pointer-events:none;}
 .car-number{top:50%;transform:translate(-50%,-50%);z-index:1}#drag-ghost.car-ghost{background:transparent!important;}
+
+/* Kaksi autoa omilla kaistoillaan viimeksi saapuneen auton suunnassa. */
+.car.paired{inset:auto;left:-11%;top:14%;width:72%;height:72%;z-index:3;}.car.paired.pair-second{left:39%;}.car.paired.pair-sideways{left:14%;top:-11%;}.car.paired.pair-sideways.pair-second{left:14%;top:39%;}.car.paired .car-number{font-size:clamp(9px,25cqw,15px)}
